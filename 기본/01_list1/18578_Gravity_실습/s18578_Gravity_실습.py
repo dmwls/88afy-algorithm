@@ -1,4 +1,4 @@
-# gravity
+# SWEA 18578 - Gravity_실습
 
 T = int(input())
 

@@ -17,6 +17,7 @@ for test_case in range(1,T+1) :
                 if a[i+j] == b[j] :
                     check = 1
                 else :
+                    check = 0
                     break
             else: break
 

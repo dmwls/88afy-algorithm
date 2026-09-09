@@ -13,16 +13,20 @@ T = int(input())
 
 for test_case in range(1,T+1) :
     data = list(map(str,input()))
+    n = len(data)
     s = []
     result = 0
     counts = 0
 
-    for i in data :
-        if i == "(" :
-            my_push(i)
-        elif i == ")" :
-            pass
+    for i in range(n) :
+        if data[i] == "(" :
+            my_push(data[i])
+        elif data[i] == ")" :
+            my_pop()
+            if data[i-1] == ")" :
+                counts += 1
+            else :
+                counts += len(s)
 
+    result = counts
     print(f"#{test_case} {result}")
-
-    # 스택의 길이만큼 더하기, 끝단 보정

@@ -26,9 +26,28 @@ def calc_score(food_combinations, nums, min_score) :
             if j not in i :
                 b.append(j)
 
-        for a1 in 
+        score_a = 0
+        score_b = 0
+        
+        for a_idx_1 in range(k - 1) :
+            for a_idx_2 in range(a_idx_1 + 1, k) :
+                score_a += table[a[a_idx_1]][a[a_idx_2]]
+                score_a += table[a[a_idx_2]][a[a_idx_1]]
 
+        for b_idx_1 in range(k - 1) :
+            for b_idx_2 in range(b_idx_1 + 1, k) :
+                score_b += table[b[b_idx_1]][b[b_idx_2]]
+                score_b += table[b[b_idx_2]][b[b_idx_1]]
 
+        if (score_a >= score_b) :
+            score_difference = score_a - score_b
+        else :
+            score_difference = score_b - score_a
+
+        if score_difference < min_score :
+            min_score = score_difference
+
+    return min_score
 
 T = int(input())
 
@@ -45,8 +64,9 @@ for test_case in range(1,T+1) :
     k = n//2
 
     food_combinations = generate_combinations(nums, k)
+    answer = calc_score(food_combinations, nums, min_score)
 
-    
+    print("#{} {}" .format(test_case, answer))
     
 
 

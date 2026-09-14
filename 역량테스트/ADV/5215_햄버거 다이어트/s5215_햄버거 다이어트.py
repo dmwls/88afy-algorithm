@@ -7,7 +7,7 @@ def generate_hamberger():
                 ts.append(sum(th))
             return
         th.append(taste[idx])
-        kh.append(kacl[idx])
+        kh.append(kcal[idx])
         backtrack(idx+1, th, kh)
         th.pop()
         kh.pop()
